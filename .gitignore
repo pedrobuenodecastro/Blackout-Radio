@@ -1,0 +1,13 @@
+# Your recordings, settings and stations stay on your Mac
+data/
+data-demo/
+# Built or installed on each Mac
+.venv/
+helper/blackout-ai
+helper/build.log
+__pycache__/
+*.pyc
+.DS_Store
+
+# Your own stations: they show where you live
+my-stations.json

@@ -1,0 +1,7 @@
+[
+ {"id": "demo-fr", "name": "Demo news, French", "about": "Simulated station", "mhz": 101.1, "mode": "wfm", "lang": "fr"},
+ {"id": "demo-en", "name": "Demo news, English", "about": "Simulated station", "mhz": 91.7, "mode": "wfm", "lang": "en"},
+ {"id": "demo-local", "name": "Demo local radio", "about": "Simulated station, weak signal", "mhz": 107.7, "mode": "wfm"},
+ {"id": "demo-off", "name": "Demo station off the air", "about": "Simulated station", "mhz": 88.9, "mode": "wfm", "lang": "en"},
+ {"id": "demo-ham", "group": "people", "name": "Demo ham repeater", "about": "Simulated volunteer operators", "mhz": 146.910, "mode": "nfm", "kind": "voice", "scan": true}
+]

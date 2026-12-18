@@ -1,0 +1,5 @@
+[
+ {"id": "news-fr", "name": "Your French news station", "about": "News and talk, French", "mhz": 95.1, "mode": "wfm", "lang": "fr"},
+ {"id": "news-en", "name": "Your English news station", "about": "News and talk, English", "mhz": 99.9, "mode": "wfm", "lang": "en"},
+ {"id": "repeater", "group": "people", "name": "Your local ham repeater", "about": "Volunteer operators", "mhz": 146.940, "mode": "nfm", "kind": "voice", "scan": true}
+]

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16241E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Blackout Radio">
+<title>Blackout Radio</title>
+<link rel="manifest" href="/app.webmanifest">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Blackout Radio</div>
+  <nav id="nav">
+    <a href="#listen">Listen</a>
+    <a href="#recordings">Recordings</a>
+    <a href="#alerts"><span class="wide">Alerts and messages</span><span class="narrow">Alerts</span></a>
+    <a href="#setup">Setup</a>
+  </nav>
+  <div id="status" class="status" role="status"></div>
+</header>
+<div id="notice" class="notice" role="alert" hidden></div>
+
+<div id="listen" class="page">
+  <section class="hero">
+    <div class="heroline">
+      <div class="now">
+        <div class="nowtop"><span id="freq" class="freq"></span><h1 id="name"></h1></div>
+        <p id="about"></p>
+      </div>
+      <div class="controls">
+        <button id="play" class="big light"></button>
+        <button id="scan" class="big" role="switch"></button>
+        <button id="record" class="big" role="switch"><i class="dot" aria-hidden="true"></i><span></span></button>
+        <button id="skip" class="big" hidden>Skip this channel</button>
+      </div>
+    </div>
+    <div id="dial" class="dial" aria-hidden="true"></div>
+  </section>
+  <div class="cols">
+    <main id="groups"></main>
+    <aside>
+      <section class="card" id="switches"></section>
+      <section class="card" id="latest"></section>
+    </aside>
+  </div>
+</div>
+
+<div id="recordings" class="page" hidden>
+  <div class="cols even">
+    <main>
+      <div class="head"><h1>Recordings</h1><span id="reccount" class="soft"></span></div>
+      <div id="reclist"></div>
+      <div id="wipe"></div>
+    </main>
+    <section class="card detail" id="recdetail" hidden></section>
+  </div>
+</div>
+
+<div id="alerts" class="page" hidden>
+  <div class="cols">
+    <main>
+      <h1>Alerts</h1><div id="alertlist"></div>
+      <h2 class="head">Text messages from ham radio</h2><div id="msglist"></div>
+    </main>
+    <aside>
+      <section class="card">
+        <h2>How far to trust this</h2>
+        <p><b>Official:</b> alert tones on FM and AM, and coded US weather warnings.</p>
+        <p><b>Not verified:</b> ham radio texts, and anything heard on walkie-talkies or CB.</p>
+        <p><b>AI summaries:</b> can be wrong. Play the recording for anything important.</p>
+      </section>
+      <section class="card">
+        <h2>When these arrive</h2>
+        <p>One dongle hears one thing at a time. Alert tones are noticed only on the station you are tuned to, and ham texts only while you are on the APRS channel.</p>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<div id="setup" class="page" hidden>
+  <div class="cols even">
+    <main>
+      <h1>Ready for a blackout?</h1>
+      <div id="checks"></div>
+      <h2 class="head">Add a station</h2>
+      <form id="addform" class="form">
+        <label>Name <input name="name" maxlength="60" required></label>
+        <label>Frequency in MHz <input name="mhz" inputmode="decimal" placeholder="95.5" required></label>
+        <label>Language <select name="lang"><option value="fr">French</option><option value="en">English</option></select></label>
+        <button class="solid">Add station</button>
+      </form>
+    </main>
+    <section class="card">
+      <h2>Settings</h2>
+      <form id="setform" class="form">
+        <label>News station, for hourly news and internet drops <select name="news_channel"></select></label>
+        <label>How strong a signal must be to stop a scan: <output id="sensout"></output>
+          <input type="range" name="sensitivity" min="6" max="25"><span class="ends"><span>Catch faint voices</span><span>Ignore more noise</span></span></label>
+        <label>Write summaries in <select name="summary_language"><option>English</option><option>French</option><option>Portuguese</option></select></label>
+        <label>Words that always trigger Smart recording, separated by commas <textarea name="keywords" rows="5"></textarea></label>
+        <label>Space for recordings, in GB <input name="limit_gb" inputmode="decimal"></label>
+        <label>Antenna gain <select name="gain"><option value="auto">Automatic</option><option value="200">Low, for strong local signals</option><option value="328">Medium</option><option value="496">Maximum</option></select></label>
+        <button class="solid">Save settings</button>
+      </form>
+    </section>
+  </div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
